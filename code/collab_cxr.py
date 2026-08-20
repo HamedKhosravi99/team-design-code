@@ -47,9 +47,9 @@ from scipy.stats import norm
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import KFold
 
-HERE = Path(__file__).resolve().parent
-DATA = HERE / "data" / "data_public.txt.gz"
-OUT = HERE / "results"
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "data_public.txt.gz"
+OUT = ROOT / "results"
 OUT.mkdir(exist_ok=True)
 
 SEED = 20260829

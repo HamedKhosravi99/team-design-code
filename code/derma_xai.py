@@ -31,8 +31,8 @@ import pandas as pd
 
 import collab_cxr as C
 
-HERE = Path(__file__).resolve().parent
-DERMA = HERE / "data" / "derma"
+ROOT = Path(__file__).resolve().parents[1]
+DERMA = ROOT / "data" / "derma"
 FEATURES = ["ai_pred", "group"]
 
 

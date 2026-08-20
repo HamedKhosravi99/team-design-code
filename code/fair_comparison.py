@@ -33,8 +33,9 @@ from scipy.stats import norm
 
 from team_design import gaussian_pilot, gaussian_run
 
-HERE = Path(__file__).resolve().parent
-OUT = HERE / "results"
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "results"
+GEN = ROOT / "generated"
 OUT.mkdir(exist_ok=True)
 
 SEED = 20260829

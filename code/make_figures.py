@@ -21,9 +21,9 @@ mpl.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import FixedLocator, NullLocator, ScalarFormatter  # noqa: E402
 
-HERE = Path(__file__).resolve().parent
-RES = HERE / "results"
-FIG = HERE / "figures"
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT / "results"
+FIG = ROOT / "figures"
 FIG.mkdir(exist_ok=True)
 
 INK = "#1a1a1a"

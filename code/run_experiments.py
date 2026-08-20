@@ -70,7 +70,7 @@ def _key(text: str) -> int:
     return int(zlib.crc32(text.encode()) & 0x7FFFFFFF)
 
 
-OUT = Path(__file__).resolve().parent / "results"
+OUT = Path(__file__).resolve().parents[1] / "results"
 OUT.mkdir(exist_ok=True)
 UNIT_COST = {"H": np.ones(2), "A": np.ones(2)}
 
