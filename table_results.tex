@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Two-margin decision rate: replications (\%) with both one-sided 95\% lower bounds above zero; under the boundary null the same quantity is a false-claim rate, so lower is better there. Monte Carlo standard errors in parentheses, $R=20,000$ per row. The oracle is a reference, not an attainable bound.}
+\label{tab:results}
+\begin{tabular}{lcccc}
+\toprule
+Setting & \TEAM & Neyman & Uniform / equal & Oracle \\
+\midrule
+One bottleneck & 77.1 (0.30) & 65.1 (0.34) & 65.8 (0.34) & 79.8 (0.28) \\
+Balanced comparisons & 39.1 (0.35) & 44.4 (0.35) & 43.7 (0.35) & 44.3 (0.35) \\
+Unequal replay cost (5:1) & 57.9 (0.35) & 54.1 (0.35) & 45.2 (0.35) & 56.2 (0.35) \\
+\midrule
+Boundary null & 3.6 (0.13) & 4.6 (0.15) & 4.8 (0.15) & 3.4 (0.13) \\
+Boundary null, reversed pilot & 3.7 (0.13) & 4.5 (0.15) & 4.7 (0.15) & 3.3 (0.13) \\
+\bottomrule
+\end{tabular}
+\end{table}

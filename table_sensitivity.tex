@@ -1,0 +1,33 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Sensitivity sweeps. Two-margin decision rate with Monte Carlo standard errors in parentheses; under the boundary null the same quantity is a false-claim rate. The uniform column is an equal cost split in the unequal-cost rows. Each row is an independent run at the replication count given in its block.}
+\label{tab:sensitivity}
+\begin{tabular}{lcccc}
+\toprule
+Setting & \TEAM & Neyman & Uniform / equal & Oracle \\
+\midrule
+\multicolumn{5}{l}{\emph{Replay cost ratio $c_H/c_A$}} \\
+\quad 2:1 & 82.8 (0.84) & 76.0 (0.95) & 72.9 (0.99) & 87.2 (0.75) \\
+\quad 5:1 & 57.9 (0.35) & 54.1 (0.35) & 45.2 (0.35) & 56.2 (0.35) \\
+\quad 10:1 & 37.0 (1.08) & 37.3 (1.08) & 29.8 (1.02) & 37.3 (1.08) \\
+\midrule
+\multicolumn{5}{l}{\emph{Outcome correlation $\rho$ (Gaussian copula)}} \\
+\quad $\rho=0.25$, bottleneck & 80.5 (0.89) & 65.8 (1.06) & 66.9 (1.05) & 82.2 (0.86) \\
+\quad $\rho=0.25$, balanced & 43.0 (1.11) & 46.9 (1.12) & 43.0 (1.11) & 46.4 (1.12) \\
+\quad $\rho=0.50$, bottleneck & 82.6 (0.85) & 67.7 (1.05) & 70.5 (1.02) & 84.9 (0.80) \\
+\quad $\rho=0.50$, balanced & 45.1 (1.11) & 48.0 (1.12) & 50.8 (1.12) & 49.0 (1.12) \\
+\quad $\rho=0.75$, bottleneck & 87.5 (0.74) & 70.3 (1.02) & 72.2 (1.00) & 87.1 (0.75) \\
+\quad $\rho=0.75$, balanced & 49.0 (1.12) & 55.3 (1.11) & 54.4 (1.11) & 52.9 (1.12) \\
+\midrule
+\multicolumn{5}{l}{\emph{Pilot and evaluation size, one-bottleneck regime}} \\
+\quad $n_{\mathrm{pilot}}=250$ & 75.4 (0.96) & 62.9 (1.08) & 65.2 (1.07) & 78.6 (0.92) \\
+\quad $n_{\mathrm{pilot}}=500$ & 76.1 (0.95) & 63.4 (1.08) & 66.5 (1.06) & 79.0 (0.91) \\
+\quad $n_{\mathrm{pilot}}=1000$ & 78.5 (0.92) & 66.1 (1.06) & 65.0 (1.07) & 81.0 (0.88) \\
+\quad $n_{\mathrm{eval}}=1,000$ & 30.3 (1.03) & 30.6 (1.03) & 33.1 (1.05) & 28.6 (1.01) \\
+\quad $n_{\mathrm{eval}}=3,000$ & 75.4 (0.96) & 65.1 (1.07) & 64.3 (1.07) & 78.0 (0.93) \\
+\quad $n_{\mathrm{eval}}=10,000$ & 99.7 (0.12) & 97.7 (0.34) & 98.6 (0.27) & 100.0 (0.05) \\
+\bottomrule
+\end{tabular}
+\end{table}
