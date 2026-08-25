@@ -1,4 +1,4 @@
-"""Run every experiment specified in Appendix B and save one row per replication.
+"""Run every experiment specified in Appendix C and save one row per replication.
 
 Primary runs
   bottleneck / balanced / null (+ reversed pilot)     2000 / 2000 / 5000 reps
@@ -11,7 +11,7 @@ Sensitivity
   Gaussian power targets 0.70 / 0.80
 
 Output: results/rows_*.csv (one row per replication) — never edited by hand.
-Run:  python design/run_experiments.py
+Run:  python code/run_experiments.py
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ from team_design import (
 
 NO_DELTA = {"H": 0.0, "A": 0.0}
 
-# --- frozen configuration (Appendix B.3, B.6, B.8) -------------------------
+# --- frozen configuration (Appendix C.3, C.6, C.8) -------------------------
 TAU = 0.03
 Q_MIN = 0.02
 BUDGET = 0.4                 # baseline measurements per evaluation task
@@ -44,7 +44,7 @@ PRICE = 0.6                  # value of an engineer-hour in task-success units
 DELTA_MIN = 0.02             # pre-specified minimum meaningful margin
 SEED = 20260829
 
-# Gaussian study (Appendix B.5).  The total budget is fixed and the pilot is
+# Gaussian study (Appendix C.5).  The total budget is fixed and the pilot is
 # charged to it, so every method spends exactly N_GAUSS measurements.
 N_GAUSS = 20000
 PILOT_FRAC = 0.10
@@ -55,7 +55,7 @@ GAUSS_NULL = [(0.0, 0.0), (0.0, 0.10)]
 
 
 def _gauss_prior(method, dH, dA):
-    """Prior for each decision-targeted variant (Appendix B.5)."""
+    """Prior for each decision-targeted variant (Appendix C.5)."""
     if method == "decision-wellspec":
         return (dH, dA), 0.1
     if method == "decision-diffuse":
@@ -70,7 +70,7 @@ def _key(text: str) -> int:
     return int(zlib.crc32(text.encode()) & 0x7FFFFFFF)
 
 
-OUT = Path(__file__).resolve().parents[1] / "results"
+OUT = Path(__file__).resolve().parent.parent / "results"
 OUT.mkdir(exist_ok=True)
 UNIT_COST = {"H": np.ones(2), "A": np.ones(2)}
 
@@ -139,7 +139,7 @@ def run_replay(tag, scenario, reps, *, c=UNIT_COST, budget=BUDGET, rho=0.0,
 
 def run_gaussian(reps=REPS_ALT, n_total=N_GAUSS, pilot_frac=PILOT_FRAC,
                  grid=None, tag="gaussian", seed=SEED):
-    """Appendix B.5.  Paired design: within a replication every method sees the
+    """Appendix C.5.  Paired design: within a replication every method sees the
     same pilot draw and the same total budget; only the split differs."""
     grid = grid or GAUSS_GRID
     n_pilot = max(2, int(round(pilot_frac * n_total)))

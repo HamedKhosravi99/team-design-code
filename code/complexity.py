@@ -26,7 +26,7 @@ ingredients we prove, and checks both against brute force:
   CLOSED     Gamma* has a closed form with two regimes and a phase transition
              between them.
 
-Run:  python design/complexity.py
+Run:  python code/complexity.py
 """
 
 from __future__ import annotations

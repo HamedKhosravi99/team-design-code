@@ -6,7 +6,7 @@
   fig_scope.pdf      Section 5.4  the two scope conditions: the balanced-regime
                                   penalty and its decay, and where tau belongs
 
-Run:  python design/make_figures.py
+Run:  python code/make_figures.py
 """
 
 from __future__ import annotations
@@ -21,7 +21,9 @@ mpl.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import FixedLocator, NullLocator, ScalarFormatter  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+from team_design import gaussian_pilot_se  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "results"
 FIG = ROOT / "figures"
 FIG.mkdir(exist_ok=True)
@@ -41,8 +43,8 @@ def style():
         "axes.facecolor": "white", "font.family": "serif",
         "font.serif": ["Linux Libertine O", "Libertinus Serif", "DejaVu Serif"],
         "mathtext.fontset": "dejavuserif",
-        "font.size": 6.2, "axes.labelsize": 6.2, "axes.titlesize": 6.6,
-        "xtick.labelsize": 5.8, "ytick.labelsize": 5.8, "legend.fontsize": 5.8,
+        "font.size": 7.2, "axes.labelsize": 7.2, "axes.titlesize": 7.6,
+        "xtick.labelsize": 6.8, "ytick.labelsize": 6.8, "legend.fontsize": 6.6,
         "axes.edgecolor": INK, "axes.linewidth": 0.7,
         "xtick.color": INK, "ytick.color": INK, "text.color": INK,
         "axes.labelcolor": INK,
@@ -77,9 +79,9 @@ style()
 SCEN = [("bottleneck", "One bottleneck"), ("balanced", "Balanced"),
         ("cost5", "Cost 5:1")]
 SERIES = [("TEAM-Design", "TEAM-Design", TEAL), ("Neyman", "Neyman", GREY),
-          (None, "Uniform / equal", LGREY), ("Oracle", "Oracle", GOLD)]
+          (None, "Uniform / equal", LGREY), ("Oracle", "Surrogate oracle", GOLD)]
 
-fig, ax = plt.subplots(figsize=(3.1, 1.26))
+fig, ax = plt.subplots(figsize=(3.2, 1.45))
 w, x = 0.20, np.arange(len(SCEN))
 for k, (m, lab, col) in enumerate(SERIES):
     vals, errs = [], []
@@ -94,7 +96,7 @@ for k, (m, lab, col) in enumerate(SERIES):
 ax.set_xticks(x)
 ax.set_xticklabels([s[1] for s in SCEN])
 ax.axhline(0.5, lw=0.8, ls=(0, (3, 2)), color=INK, zorder=4)
-ax.annotate("equal split", xy=(2.42, 0.55), fontsize=5.4, color=INK, ha="right")
+ax.annotate("equal split", xy=(2.42, 0.55), fontsize=6.2, color=INK, ha="right")
 ax.set_ylabel("budget share to\nlimiting comparison", labelpad=2)
 ax.set_ylim(0, 1.05)
 ax.grid(axis="y", lw=0.4, color="#e6e6e6", zorder=0)
@@ -110,7 +112,7 @@ SS = [("team", "TEAM-Design", TEAL, "o", 1.6),
       ("constant-q", "Constant $q$", SAND, "v", 1.1)]
 
 d = pd.read_csv(RES / "rows_cxr_ss_agent_hard.csv")
-fig, ax = plt.subplots(figsize=(3.1, 1.26))
+fig, ax = plt.subplots(figsize=(3.2, 1.45))
 for key, lab, col, mk, lw in SS:
     g = d[d.method == key].groupby("budget_frac").err_A
     rmse = 1000 * np.sqrt(g.apply(lambda x: (x ** 2).mean()))
@@ -124,7 +126,7 @@ ax.legend(loc="upper right", handlelength=1.3, labelspacing=0.25,
 save(fig, "fig_semisynth")
 
 # ---- Section 5.4: both scope conditions, one figure beside its own text ----
-fig, ax = plt.subplots(1, 2, figsize=(5.6, 1.12))
+fig, ax = plt.subplots(1, 2, figsize=(5.8, 1.20))
 
 pil, gap, se = [], [], []
 for n in (250, 500, 1000, 2000, 4000):
@@ -151,9 +153,10 @@ ax[0].grid(axis="y", lw=0.4, color="#e6e6e6", zorder=0)
 t_ = pd.read_csv(RES / "rows_tau.csv")
 ax[1].plot(t_.tau, 100 * t_.size_corrected, marker="o", ms=2.8, lw=1.1,
            color=TEAL, zorder=3)
-ax[1].axvline(0.032, lw=0.8, ls=(0, (3, 2)), color=GOLD, zorder=2)
-ax[1].annotate("pilot SE", xy=(0.032, 100 * t_.size_corrected.min() + 1.5),
-               xytext=(2, 0), textcoords="offset points", color=GOLD, fontsize=5.4)
+PILOT_SE = gaussian_pilot_se()          # 1/sqrt(1000); Appendix C.13
+ax[1].axvline(PILOT_SE, lw=0.8, ls=(0, (3, 2)), color=GOLD, zorder=2)
+ax[1].annotate("pilot SE", xy=(PILOT_SE, 100 * t_.size_corrected.min() + 1.5),
+               xytext=(2, 0), textcoords="offset points", color=GOLD, fontsize=6.2)
 ax[1].set_xscale("log")
 ax[1].xaxis.set_minor_locator(NullLocator())
 ax[1].xaxis.set_major_locator(FixedLocator([0.0025, 0.01, 0.03, 0.1]))

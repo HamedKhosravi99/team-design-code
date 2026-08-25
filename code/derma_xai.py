@@ -19,7 +19,7 @@ prediction, since the dermoscopic attributes in metadata_gt.csv are expert
 ground-truth annotations and would leak the diagnosis.  Thin covariates and unit
 costs isolate the bottleneck term from the variance-modelling machinery.
 
-Data: figshare article 23766477.  Run:  python design/derma_xai.py
+Data: figshare article 23766477.  Run:  python code/derma_xai.py
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ import pandas as pd
 
 import collab_cxr as C
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent.parent
 DERMA = ROOT / "data" / "derma"
 FEATURES = ["ai_pred", "group"]
 

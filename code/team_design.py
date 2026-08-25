@@ -1,6 +1,6 @@
 """TEAM-Design: core library.
 
-Implements the specification in Appendix B of the manuscript exactly:
+Implements the specification in Appendix C of the manuscript exactly:
 the two-stratum data-generating processes, the pilot fit, every allocation
 method, the selective-replay estimator, and the two-margin decision rule.
 
@@ -17,7 +17,7 @@ from scipy.stats import norm
 Z95 = norm.ppf(0.95)  # one-sided 95% lower bound
 
 # ---------------------------------------------------------------------------
-# Appendix B.2: synthetic data-generating processes
+# Appendix C.2: synthetic data-generating processes
 # ---------------------------------------------------------------------------
 SCENARIOS = {
     # Primary one-bottleneck specification, Equation (dgp-primary).
@@ -114,7 +114,7 @@ def draw(scenario: str, n: int, rng: np.random.Generator, rho: float = 0.0,
     """Draw (W, T, H, A).
 
     rho = 0 uses the transparent independent-Bernoulli generator.  rho > 0 uses
-    the Gaussian-copula generator of Appendix B.2: a trivariate normal with
+    the Gaussian-copula generator of Appendix C.2: a trivariate normal with
     pairwise correlation rho, thresholded to reproduce identical Bernoulli
     marginals.
     """
@@ -167,7 +167,7 @@ class Pilot:
 def fit_pilot(W, T, H, A, reverse: bool = False) -> Pilot:
     """Fit stratum baseline means, residual second moments, and pilot margins.
 
-    reverse implements the deliberate misspecification of Appendix B.7: the
+    reverse implements the deliberate misspecification of Appendix C.7: the
     estimated residual second moments and the fitted baseline means are
     exchanged across strata, before any replay probability is chosen.
     """
@@ -195,7 +195,7 @@ def fit_pilot(W, T, H, A, reverse: bool = False) -> Pilot:
 
 
 # ---------------------------------------------------------------------------
-# Allocation methods (Appendix B.4)
+# Allocation methods (Appendix C.4)
 # ---------------------------------------------------------------------------
 def _clip(q, q_min):
     return np.clip(q, q_min, 1.0)
@@ -331,7 +331,21 @@ def replay_and_estimate(W, T, H, A, q, m, c, rng, delta_min=None):
 
 
 # ---------------------------------------------------------------------------
-# Appendix B.5: Gaussian two-endpoint acquisition experiment
+# The Gaussian study's budget, kept here so the sweep and the figure cannot
+# disagree about the pilot size.
+GAUSS_N_TOTAL, GAUSS_PILOT_FRAC = 20_000, 0.10
+
+
+def gaussian_pilot_se(n_total=GAUSS_N_TOTAL, pilot_frac=GAUSS_PILOT_FRAC,
+                      sigma=1.0) -> float:
+    """Standard error of one margin from the shared pilot: n_total*pilot_frac
+    measurements split evenly (see gaussian_pilot) at observation variance
+    sigma^2.  This is the 0.032 Appendix C.13 marks as the stabiliser's scale."""
+    n_pilot = int(round(pilot_frac * n_total))
+    return sigma / np.sqrt(max(1, n_pilot // 2))
+
+
+# Appendix C.5: Gaussian two-comparison acquisition experiment
 # ---------------------------------------------------------------------------
 _GH_X, _GH_W = np.polynomial.hermite_e.hermegauss(21)
 _GH_W = _GH_W / _GH_W.sum()
@@ -372,7 +386,7 @@ def decision_targeted_batch(prec, mean, batch):
 
 def gaussian_pilot(dH, dA, n_pilot, rng):
     """The shared pilot: one draw per replication, split evenly, seen by every
-    method (Appendix B.5, "all methods receive the same pilot")."""
+    method (Appendix C.4, "Every method receives the same pilot")."""
     half = max(1, n_pilot // 2)
     return dict(mH=float(rng.normal(dH, 1.0, size=half).mean()),
                 mA=float(rng.normal(dA, 1.0, size=half).mean()),

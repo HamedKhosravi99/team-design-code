@@ -18,7 +18,7 @@ equalises validity three ways and records what each one costs:
 It also sweeps the stabiliser tau and measures the gap between the minimax
 surrogate and the joint-power-optimal allocation.
 
-Run:  python design/fair_comparison.py
+Run:  python code/fair_comparison.py
 """
 
 from __future__ import annotations
@@ -31,15 +31,15 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
-from team_design import gaussian_pilot, gaussian_run
+from team_design import (GAUSS_N_TOTAL, GAUSS_PILOT_FRAC, gaussian_pilot,
+                         gaussian_run)
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results"
-GEN = ROOT / "generated"
 OUT.mkdir(exist_ok=True)
 
 SEED = 20260829
-N_TOTAL, PILOT_FRAC = 20000, 0.10
+N_TOTAL, PILOT_FRAC = GAUSS_N_TOTAL, GAUSS_PILOT_FRAC
 N_PILOT = int(round(PILOT_FRAC * N_TOTAL))
 N_EVAL = N_TOTAL - N_PILOT
 ALT, NUL = (0.02, 0.10), (0.00, 0.10)      # least-favourable null for the IUT

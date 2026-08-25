@@ -32,7 +32,7 @@ the conditional residual variance of Y_j and d_j for the stabilised margin,
 
 and TEAM-Design minimises max(J_H, J_A) subject to expected radiologist time.
 
-Run:  python design/collab_cxr.py
+Run:  python code/collab_cxr.py
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ from scipy.stats import norm
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import KFold
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "data_public.txt.gz"
 OUT = ROOT / "results"
 OUT.mkdir(exist_ok=True)
@@ -191,9 +191,14 @@ def allocate(method, vH, vT, cH, cT, dH2, dA2, budget, rng, ai_unc):
             qH, qT = scale(sH, sT)
             JH = np.mean(vT / qT + vH / qH) / dH2
             JA = np.mean(vT / qT) / dA2
-            val = max(JH, JA)
-            if best is None or val < best[0]:
-                best = (val, qH, qT)
+            # Lexicographic minimax.  When one comparison dominates, max(JH, JA)
+            # is flat in lambda and every lambda is an optimum of the stated
+            # program.  Ranking ties by the slack comparison picks the optimum
+            # that also spends the budget; a strict < kept the first candidate,
+            # lambda = 0, which sets sH = 0 and collapses q_H to the floor.
+            key = (max(JH, JA), min(JH, JA))
+            if best is None or key < best[0]:
+                best = (key, qH, qT)
         return best[1], best[2]
     raise ValueError(method)
 

@@ -1,4 +1,4 @@
-"""Pre-run checks required by Appendix B.8 before the final simulation.
+"""Pre-run checks required by Appendix C.8 before the final simulation.
 
   1. every method satisfies the same expected budget;
   2. on fully observed data the estimator targets the known simulated margins;
@@ -6,7 +6,7 @@
   4. the allocation solver returns a feasible, in-range design;
   5. the copula generator reproduces the specified Bernoulli marginals.
 
-Run:  python design/test_design.py
+Run:  python code/test_design.py
 """
 
 from __future__ import annotations

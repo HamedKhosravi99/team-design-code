@@ -1,6 +1,6 @@
 # TEAM-Design — code and result files
 
-Code for *Beyond "AI Helps Humans": Decision-Optimal Evaluation Design for
+Code for *Beyond "AI Helps Humans": Decision-Targeted Evaluation Design for
 Human–Agent Teams in the Agentic Era*.
 
 The paper asks when a deployed human–agent workflow beats **both** of its
@@ -23,10 +23,12 @@ code/                the scripts
   fair_comparison.py   matched-validity comparison against Bayesian
                        acquisition; stabilizer sweep; surrogate gap
   collab_cxr.py        chest X-ray reanalysis and the semi-synthetic study
+  floor_sweep.py       probability-floor sweep on the agent-limited regime
   derma_xai.py         melanoma reader-study reanalysis
   complexity.py        checks the Chernoff identity and the closed form
   make_clinical.py     -> generated/table_clinical.tex, clinical_macros.tex
   make_results.py      -> generated/results_macros.tex and three tables
+  make_semisynth.py    -> generated/semisynth_macros.tex
   make_figures.py      -> figures/, one per Results subsection
 generated/           GENERATED macros and tables; never edited by hand
 results/             clinical_evidence.csv and summary_primary.csv
@@ -48,10 +50,12 @@ python code/test_design.py         # must print ALL PRE-RUN CHECKS PASSED
 python code/run_experiments.py     # ~12 min
 python code/fair_comparison.py     # ~6 min
 python code/collab_cxr.py          # chest X-ray reanalysis + semi-synthetic
+python code/floor_sweep.py         # probability-floor sweep; needs collab_cxr
 python code/derma_xai.py           # melanoma reanalysis
 python code/complexity.py          # identity and closed form
 python code/make_clinical.py       # -> generated/
 python code/make_results.py        # -> generated/
+python code/make_semisynth.py      # -> generated/
 python code/make_figures.py        # -> figures/
 ```
 
