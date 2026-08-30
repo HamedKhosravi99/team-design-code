@@ -1,8 +1,8 @@
 setting,method,rate,mcse,n
-One bottleneck,TEAM-Design,0.77095,0.002971414625224827,20000
-One bottleneck,Neyman,0.6506,0.0033713472084613296,20000
-One bottleneck,Uniform,0.65765,0.003355193567441378,20000
-One bottleneck,Oracle,0.7981,0.0028384537163744627,20000
+One harder comparison,TEAM-Design,0.77095,0.002971414625224827,20000
+One harder comparison,Neyman,0.6506,0.0033713472084613296,20000
+One harder comparison,Uniform,0.65765,0.003355193567441378,20000
+One harder comparison,Oracle,0.7981,0.0028384537163744627,20000
 Balanced comparisons,TEAM-Design,0.39095,0.0034504209706932862,20000
 Balanced comparisons,Neyman,0.4441,0.003513368682617866,20000
 Balanced comparisons,Uniform,0.43705,0.003507401441951007,20000

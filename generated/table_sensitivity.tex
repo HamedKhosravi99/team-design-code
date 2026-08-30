@@ -1,17 +1,17 @@
-\begin{table}[t]
+\begin{table}[!ht]
 \centering
 \small
 \setlength{\tabcolsep}{4.5pt}
-\caption{Sensitivity sweeps. Two-margin decision rate with Monte Carlo standard errors in parentheses; under the boundary null the same quantity is a false-claim rate. The uniform column is an equal cost split in the unequal-cost rows. Each row is an independent run at the replication count given in its block.}
+\caption{Sensitivity sweeps. Beats-both decision rate with Monte Carlo standard errors in parentheses. The uniform column is an equal cost split in the unequal-cost rows. Cost-ratio rows use 20{,}000 replications, the 5:1 row repeating Table~\ref{tab:results}; the correlation and size sweeps use 2{,}000.}
 \label{tab:sensitivity}
 \begin{tabular}{lcccc}
 \toprule
-Setting & \TEAM & Neyman & Uniform / equal & Oracle \\
+Setting & \TEAM & Neyman & Uniform & Surrogate oracle \\
 \midrule
 \multicolumn{5}{l}{\emph{Replay cost ratio $c_H/c_A$}} \\
-\quad 2:1 & 82.8 (0.84) & 76.0 (0.95) & 72.9 (0.99) & 87.2 (0.75) \\
+\quad 2:1 & 84.0 (0.26) & 76.9 (0.30) & 72.5 (0.32) & 87.1 (0.24) \\
 \quad 5:1 & 57.9 (0.35) & 54.1 (0.35) & 45.2 (0.35) & 56.2 (0.35) \\
-\quad 10:1 & 37.0 (1.08) & 37.3 (1.08) & 29.8 (1.02) & 37.3 (1.08) \\
+\quad 10:1 & 37.6 (0.34) & 37.0 (0.34) & 29.0 (0.32) & 36.4 (0.34) \\
 \midrule
 \multicolumn{5}{l}{\emph{Outcome correlation $\rho$ (Gaussian copula)}} \\
 \quad $\rho=0.25$, bottleneck & 80.5 (0.89) & 65.8 (1.06) & 66.9 (1.05) & 82.2 (0.86) \\

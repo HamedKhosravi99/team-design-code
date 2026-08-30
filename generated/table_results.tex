@@ -1,14 +1,14 @@
-\begin{table}[t]
+\begin{table}[!ht]
 \centering
 \small
 \setlength{\tabcolsep}{4.5pt}
-\caption{Two-margin decision rate: replications (\%) with both one-sided 95\% lower bounds above zero; under the boundary null the same quantity is a false-claim rate, so lower is better there. Monte Carlo standard errors in parentheses, $R=20,000$ per row. The oracle is a reference, not an attainable bound.}
+\caption{Beats-both decision rate: replications (\%) with both lower bounds above zero; under the boundary null this is a false-claim rate at a nominal 5\%. Monte Carlo errors in parentheses, $R=20{,}000$ per row. The uniform column is an equal cost split in the unequal-cost row. The oracle allocates from the true gains: a reference, not attainable.}
 \label{tab:results}
 \begin{tabular}{lcccc}
 \toprule
-Setting & \TEAM & Neyman & Uniform / equal & Oracle \\
+Setting & \TEAM & Neyman & Uniform & Surrogate oracle \\
 \midrule
-One bottleneck & 77.1 (0.30) & 65.1 (0.34) & 65.8 (0.34) & 79.8 (0.28) \\
+One harder comparison & 77.1 (0.30) & 65.1 (0.34) & 65.8 (0.34) & 79.8 (0.28) \\
 Balanced comparisons & 39.1 (0.35) & 44.4 (0.35) & 43.7 (0.35) & 44.3 (0.35) \\
 Unequal replay cost (5:1) & 57.9 (0.35) & 54.1 (0.35) & 45.2 (0.35) & 56.2 (0.35) \\
 \midrule

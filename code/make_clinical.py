@@ -99,14 +99,13 @@ macros["RDermaDH"] = _span(derma.dH)
 macros["RDermaDA"] = _span(derma.dA)
 
 tex = [r"\begin{table}[!ht]", r"\centering", r"\small", r"\setlength{\tabcolsep}{4.5pt}",
-       r"\caption{Matched human--AI reader studies judged against \emph{both} baselines. "
-       r"Each row is one configuration of a reader study, in which a clinician judges the same case with and "
-       r"without AI, so both potential outcomes are observed. Outcomes are "
-       r"Brier rewards against the reference diagnosis; reader-clustered standard "
-       r"errors in parentheses. \textbf{Bold} marks a one-sided 95\% lower bound "
-       r"above zero. " + (
-           "No cell clears both margins.}" if int(t.beats_both.sum()) == 0
-           else f"{int(t.beats_both.sum())} of {len(t)} cells clear both margins."
+       r"\caption{Matched human--AI reader studies judged against \emph{both} baselines, "
+       r"with reader-clustered standard errors in parentheses. "
+       r"\textbf{Bold} marks a one-sided 95\% lower bound above zero. " + (
+           "In no setting does the assisted clinician beat both alternatives.}"
+           if int(t.beats_both.sum()) == 0
+           else f"The assisted clinician beats both alternatives in "
+                f"{int(t.beats_both.sum())} of {len(t)} settings."
                 "}"), r"\label{tab:clinical}",
        r"\begin{tabular}{lrcc c}", r"\toprule",
        r"Study & Reads & $\Delta_H$ (vs.\ clinician) & $\Delta_A$ (vs.\ AI) & Beats both \\",

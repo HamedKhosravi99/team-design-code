@@ -76,10 +76,10 @@ def save(fig, name):
 style()
 
 # ---- Section 5.2: where the budget goes ------------------------------------
-SCEN = [("bottleneck", "One bottleneck"), ("balanced", "Balanced"),
+SCEN = [("bottleneck", "One harder"), ("balanced", "Balanced"),
         ("cost5", "Cost 5:1")]
 SERIES = [("TEAM-Design", "TEAM-Design", TEAL), ("Neyman", "Neyman", GREY),
-          (None, "Uniform / equal", LGREY), ("Oracle", "Surrogate oracle", GOLD)]
+          (None, "Uniform", LGREY), ("Oracle", "Surrogate oracle", GOLD)]
 
 fig, ax = plt.subplots(figsize=(3.2, 1.45))
 w, x = 0.20, np.arange(len(SCEN))
@@ -97,7 +97,7 @@ ax.set_xticks(x)
 ax.set_xticklabels([s[1] for s in SCEN])
 ax.axhline(0.5, lw=0.8, ls=(0, (3, 2)), color=INK, zorder=4)
 ax.annotate("equal split", xy=(2.42, 0.55), fontsize=6.2, color=INK, ha="right")
-ax.set_ylabel("budget share to\nlimiting comparison", labelpad=2)
+ax.set_ylabel("budget share to\nharder comparison", labelpad=2)
 ax.set_ylim(0, 1.05)
 ax.grid(axis="y", lw=0.4, color="#e6e6e6", zorder=0)
 ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.17),
@@ -126,7 +126,7 @@ ax.legend(loc="upper right", handlelength=1.3, labelspacing=0.25,
 save(fig, "fig_semisynth")
 
 # ---- Section 5.4: both scope conditions, one figure beside its own text ----
-fig, ax = plt.subplots(1, 2, figsize=(5.8, 1.20))
+fig, ax = plt.subplots(1, 2, figsize=(5.8, 1.75))
 
 pil, gap, se = [], [], []
 for n in (250, 500, 1000, 2000, 4000):

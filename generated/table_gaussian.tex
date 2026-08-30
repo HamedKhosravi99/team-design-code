@@ -1,8 +1,8 @@
-\begin{table}[t]
+\begin{table}[!ht]
 \centering
 \small
 \setlength{\tabcolsep}{4.5pt}
-\caption{Gaussian acquisition at $(\Delta_H,\Delta_A)=(0.02,0.10)$ with a shared pilot charged to a common budget. Every method spends the same total. \emph{False claim} is measured at the least-favourable null $\Delta_H=0$. \emph{Size-corrected power} calibrates each critical value so all methods have exactly 5\% false-claim rate; it needs the null distribution, so it upper-bounds any implementable correction. The first four rows commit to an allocation before measuring and their fixed-sample bounds are exact. $R=60,000$ at the null and $R=30,000$ at the alternative.}
+\caption{Gaussian acquisition at $(\Delta_H,\Delta_A)=(0.02,0.10)$ with a shared pilot charged to a common budget. Every method spends the same total. \emph{False claim} is measured at the least-favorable null $\Delta_H=0$. \emph{Size-corrected power} calibrates each critical value so all methods have exactly 5\% false-claim rate; it needs the null distribution, so it upper-bounds any implementable correction. Every rule commits to an allocation before measuring, so every fixed-sample bound is exact. $R=60,000$ at the null and $R=30,000$ at the alternative.}
 \label{tab:gaussian}
 \begin{tabular}{lcccc}
 \toprule
@@ -13,9 +13,7 @@ Bayesian decision-targeted, batch & 75.2 & 5.0 & 75.0 & 0.77 \\
 Parameter-EIG & 59.5 & 4.9 & 59.8 & 0.50 \\
 Equal split & 60.1 & 5.0 & 60.3 & 0.50 \\
 \midrule
-Bayesian decision-targeted, sequential & 83.0 & 5.9 & 80.1 & 0.74 \\
-\quad same, anytime-valid bound & 19.1 & 0.1 & 19.1 & -- \\
-Oracle & 81.0 & 4.7 & 81.7 & 0.89 \\
+Surrogate oracle & 81.0 & 4.7 & 81.7 & 0.89 \\
 \bottomrule
 \end{tabular}
 \end{table}

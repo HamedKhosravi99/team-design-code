@@ -5,10 +5,10 @@ Human–Agent Teams in the Agentic Era*.
 
 The paper asks when a deployed human–agent workflow beats **both** of its
 alternatives — the human working alone and the agent working alone. That needs
-two margins positive at once, and both baseline outcomes are counterfactual:
+two gains positive at once, and both baseline outcomes are counterfactual:
 someone must redo the task unaided, or run the agent alone. Under a fixed
 budget, choosing which ones to buy is part of the evaluation. Because both
-margins must clear a threshold, the harder one governs the effort required, so
+gains must clear a threshold, the harder one governs the effort required, so
 the design problem is a convex **minimax** program rather than a
 variance-minimizing one.
 
@@ -29,6 +29,7 @@ code/                the scripts
   make_clinical.py     -> generated/table_clinical.tex, clinical_macros.tex
   make_results.py      -> generated/results_macros.tex and three tables
   make_semisynth.py    -> generated/semisynth_macros.tex
+  make_floor.py        -> generated/floor_macros.tex
   make_figures.py      -> figures/, one per Results subsection
 generated/           GENERATED macros and tables; never edited by hand
 results/             clinical_evidence.csv and summary_primary.csv
@@ -50,19 +51,23 @@ python code/test_design.py         # must print ALL PRE-RUN CHECKS PASSED
 python code/run_experiments.py     # ~12 min
 python code/fair_comparison.py     # ~6 min
 python code/collab_cxr.py          # chest X-ray reanalysis + semi-synthetic
-python code/floor_sweep.py         # probability-floor sweep; needs collab_cxr
+                                   # probability-floor sweep, one run per floor;
+                                   # needs collab_cxr
+for q in 0.05 0.10 0.20 0.30 0.40 0.50; do python code/floor_sweep.py $q; done
 python code/derma_xai.py           # melanoma reanalysis
 python code/complexity.py          # identity and closed form
 python code/make_clinical.py       # -> generated/
 python code/make_results.py        # -> generated/
 python code/make_semisynth.py      # -> generated/
+python code/make_floor.py          # -> generated/; needs the floor sweep
 python code/make_figures.py        # -> figures/
 ```
 
 Every experiment is seeded (`SEED = 20260829`), and every number the paper
 cites is emitted as a LaTeX macro by the `make_*` scripts rather than typed by
-hand. `code/make_clinical.py` asserts that no clinical cell clears both margins, so
-the claim in the paper cannot silently drift from the data.
+hand. `code/make_clinical.py` asserts that no clinical setting beats both
+alternatives, and `code/make_floor.py` asserts the counts its paragraph spells
+out in words, so the claims in the paper cannot silently drift from the data.
 
 ## Data
 

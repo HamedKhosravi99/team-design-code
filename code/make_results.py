@@ -61,7 +61,7 @@ note("PRIMARY: two-margin decision rate  (percent of replications, +- MCSE)")
 note("=" * 78)
 
 PRIMARY = [
-    ("bottleneck", "One bottleneck", ["TEAM-Design", "Neyman", "Uniform", "Oracle"],
+    ("bottleneck", "One harder comparison", ["TEAM-Design", "Neyman", "Uniform", "Oracle"],
      dict(TEAM="RBotTeam", Neyman="RBotNeyman", Uniform="RBotUniform", Oracle="RBotOracle")),
     ("balanced", "Balanced comparisons", ["TEAM-Design", "Neyman", "Uniform", "Oracle"],
      dict(TEAM="RBalTeam", Neyman="RBalNeyman", Uniform="RBalUniform", Oracle="RBalOracle")),
@@ -156,7 +156,7 @@ note(pw.pivot_table(index=["true_dH", "true_dA"], columns="method",
 note("\n" + "=" * 78)
 note("SECONDARY METRICS (Appendix C.9)")
 note("=" * 78)
-for tag, label in [("bottleneck", "One bottleneck"), ("cost5", "Unequal cost 5:1")]:
+for tag, label in [("bottleneck", "One harder comparison"), ("cost5", "Unequal cost 5:1")]:
     df = load(tag)
     note(f"\n{label}")
     note("   method        bias_H    bias_A     SE_H     SE_A   nrep_H  nrep_A   cost  share_hard")
@@ -239,14 +239,14 @@ _Rgnul = len(gnull[gnull.method == "team"]) if False else None
 # ---- Table 1: primary replay experiments --------------------------------
 tbl = [r"\begin{table}[!ht]", r"\centering", r"\small",
        r"\setlength{\tabcolsep}{4.5pt}",
-       r"\caption{Two-margin decision rate: replications (\%) with both one-sided "
-       r"95\% lower bounds above zero; under the boundary null the same quantity is "
-       r"a false-claim rate, so lower is better there. Monte Carlo errors "
-       f"in parentheses, $R={_Rprim:,}$ per row. "
-       r"The oracle allocates from the true margins, so it is a reference, not an attainable bound.}",
+       r"\caption{Beats-both decision rate: replications (\%) with both lower bounds "
+       r"above zero; under the boundary null this is a false-claim rate at a nominal 5\%. "
+       "Monte Carlo errors in parentheses, $R=" + f"{_Rprim:,}".replace(",", "{,}") +
+       r"$ per row. The uniform column is an equal cost split in the unequal-cost row. "
+       r"The oracle allocates from the true gains: a reference, not attainable.}",
        r"\label{tab:results}", r"\begin{tabular}{lcccc}", r"\toprule",
-       r"Setting & \TEAM & Neyman & Uniform / equal & Surrogate oracle \\", r"\midrule"]
-NAMES = {"bottleneck": "One bottleneck", "balanced": "Balanced comparisons",
+       r"Setting & \TEAM & Neyman & Uniform & Surrogate oracle \\", r"\midrule"]
+NAMES = {"bottleneck": "One harder comparison", "balanced": "Balanced comparisons",
          "cost5": "Unequal replay cost (5:1)", "null": "Boundary null",
          "null_reversed": "Boundary null, reversed pilot"}
 for tag, label, methods, _ in PRIMARY:
@@ -283,8 +283,6 @@ macros["RFairGapShare"] = f"{100*(1 - (_s.size_corrected-_t.size_corrected)/(_s.
 
 FROWS = [("team", r"\TEAM"), ("bayes-batch", "Bayesian decision-targeted, batch"),
          ("eig", "Parameter-EIG"), ("equal", "Equal split"),
-         ("decision-diffuse", "Bayesian decision-targeted, sequential"),
-         ("anytime-valid", "\\quad same, anytime-valid bound"),
          ("oracle", "Surrogate oracle")]
 g2 = [r"\begin{table}[!ht]", r"\centering", r"\small",
       r"\setlength{\tabcolsep}{4.5pt}",
@@ -293,17 +291,17 @@ g2 = [r"\begin{table}[!ht]", r"\centering", r"\small",
       r"\emph{False claim} is measured at the least-favorable null $\Delta_H=0$. "
       r"\emph{Size-corrected power} calibrates each critical value so all methods "
       r"have exactly 5\% false-claim rate; it needs the null distribution, so it "
-      r"upper-bounds any implementable correction. The first four rows commit to an "
-      r"allocation before measuring and their fixed-sample bounds are exact. "
+      r"upper-bounds any implementable correction. Every rule commits to an "
+      r"allocation before measuring, so every fixed-sample bound is exact. "
       f"$R={int(_t.R_null):,}$ at the null and $R={int(_t.R_alt):,}$ at the alternative." + "}",
       r"\label{tab:gaussian}", r"\begin{tabular}{lcccc}", r"\toprule",
-      r"Method & Power & False claim & Size-corrected & Share to limiting \\",
+      r"Method & Power & False claim & Size-corrected & Share to harder \\",
       r"\midrule"]
 for m, lab in FROWS:
     r = fair[fair.method == m].iloc[0]
-    if m == "decision-diffuse":
+    if m == "oracle":
         g2.append(r"\midrule")
-    sh = "--" if m == "anytime-valid" else f"{r.share:.2f}"
+    sh = f"{r.share:.2f}"
     g2.append(f"{lab} & {100*r.raw_power:.1f} & {100*r.raw_size:.1f} & "
               f"{100*r.size_corrected:.1f} & {sh}" + r" \\")
 g2 += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
@@ -444,6 +442,22 @@ macros["RPowBalTeamB"] = _npow(0.02, 0.02, "team", "n_for_080")
 macros["RPowBalEIGB"] = _npow(0.02, 0.02, "eig", "n_for_080")
 macros["RPowGapTeamB"] = _npow(0.02, 0.10, "team", "n_for_080")
 macros["RPowGapEIGB"] = _npow(0.02, 0.10, "eig", "n_for_080")
+# The grid's two intermediate cells, so the Takeaway accounts for all four.
+macros["RPowEasyTeamB"] = _npow(0.05, 0.10, "team", "n_for_080")
+macros["RPowEasyEIGB"] = _npow(0.05, 0.10, "eig", "n_for_080")
+
+# The three decision-targeted priors, averaged over the four pre-registered
+# grid cells.  Appendix B.5 typed these as literals, which a reseed could
+# leave stale; the average is over cells, not replications, so each cell
+# counts once whatever its size.
+_gz = pd.read_csv(RES / "rows_gaussian.csv")
+def _prior(method):
+    cells = _gz[_gz.method == method].groupby(["true_dH", "true_dA"]).decision.mean()
+    return f"{100 * cells.mean():.1f}"
+
+macros["RPriorWell"] = _prior("decision-wellspec")
+macros["RPriorDiffuse"] = _prior("decision-diffuse")
+macros["RPriorMisspec"] = _prior("decision-misspec")
 
 tex = ["% Generated by code/make_results.py -- do not edit by hand.",
        "% Every empirical number in the manuscript reads a macro from this file."]
@@ -464,13 +478,13 @@ def _row(tag, label, cols=("TEAM-Design", "Neyman", "Uniform", "Oracle")):
     return f"{label} & " + " & ".join(out) + r" \\"
 
 t3 = [r"\begin{table}[!ht]", r"\centering", r"\small", r"\setlength{\tabcolsep}{4.5pt}",
-      r"\caption{Sensitivity sweeps. Two-margin decision rate with Monte Carlo "
-      r"standard errors in parentheses; under the boundary null the same quantity "
-      r"is a false-claim rate. The uniform column is an equal cost split in the "
-      r"unequal-cost rows. Each row is an independent run at the replication "
-      r"count given in its block.}",
+      r"\caption{Sensitivity sweeps. Beats-both decision rate with Monte Carlo "
+      r"standard errors in parentheses. The uniform column is an equal cost split "
+      r"in the unequal-cost rows. Cost-ratio rows use 20{,}000 replications, the "
+      r"5:1 row repeating Table~\ref{tab:results}; the correlation and size "
+      r"sweeps use 2{,}000.}",
       r"\label{tab:sensitivity}", r"\begin{tabular}{lcccc}", r"\toprule",
-      r"Setting & \TEAM & Neyman & Uniform / equal & Surrogate oracle \\", r"\midrule",
+      r"Setting & \TEAM & Neyman & Uniform & Surrogate oracle \\", r"\midrule",
       r"\multicolumn{5}{l}{\emph{Replay cost ratio $c_H/c_A$}} \\"]
 for _r in (2, 5, 10):
     t3.append(_row(f"cost{_r}", f"\\quad {_r}:1",
