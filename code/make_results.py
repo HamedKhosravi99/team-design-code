@@ -243,7 +243,7 @@ tbl = [r"\begin{table}[!ht]", r"\centering", r"\small",
        r"above zero; under the boundary null this is a false-claim rate at a nominal 5\%. "
        "Monte Carlo errors in parentheses, $R=" + f"{_Rprim:,}".replace(",", "{,}") +
        r"$ per row. The uniform column is an equal cost split in the unequal-cost row. "
-       r"The oracle allocates from the true gains: a reference, not attainable.}",
+       r"The oracle allocates from the true gains, a reference design and not a deployable rule.}",
        r"\label{tab:results}", r"\begin{tabular}{lcccc}", r"\toprule",
        r"Setting & \TEAM & Neyman & Uniform & Surrogate oracle \\", r"\midrule"]
 NAMES = {"bottleneck": "One harder comparison", "balanced": "Balanced comparisons",
@@ -480,9 +480,10 @@ def _row(tag, label, cols=("TEAM-Design", "Neyman", "Uniform", "Oracle")):
 t3 = [r"\begin{table}[!ht]", r"\centering", r"\small", r"\setlength{\tabcolsep}{4.5pt}",
       r"\caption{Sensitivity sweeps. Beats-both decision rate with Monte Carlo "
       r"standard errors in parentheses. The uniform column is an equal cost split "
-      r"in the unequal-cost rows. Cost-ratio rows use 20{,}000 replications, the "
-      r"5:1 row repeating Table~\ref{tab:results}; the correlation and size "
-      r"sweeps use 2{,}000.}",
+      r"in the unequal-cost rows. Cost-ratio rows use 20{,}000 replications and the "
+      r"5:1 row repeats Table~\ref{tab:results}, while the correlation and size "
+      r"sweeps use 2{,}000. The $n_{\mathrm{pilot}}=500$ and $n_{\mathrm{eval}}=3{,}000$ rows "
+      r"are the primary setting run once in each sweep.}",
       r"\label{tab:sensitivity}", r"\begin{tabular}{lcccc}", r"\toprule",
       r"Setting & \TEAM & Neyman & Uniform & Surrogate oracle \\", r"\midrule",
       r"\multicolumn{5}{l}{\emph{Replay cost ratio $c_H/c_A$}} \\"]
